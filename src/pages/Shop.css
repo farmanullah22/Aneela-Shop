@@ -23,9 +23,9 @@
 }
 
 .shop-head-text {
-    margin-right: 60rem;
-    height: 2em;
-    line-height: 2em;
+    margin-right: 0;
+    height: auto;
+    line-height: 1.3;
     margin-top: 1em;
 }
 .breadcrumb {
@@ -73,6 +73,10 @@
 
 /* Responsive Styles */
 @media (max-width: 1024px) {
+    .shop-section {
+        padding: 20px 60px; /* keeps content from touching the edges on small laptops */
+    }
+
     .product-list {
         grid-template-columns: repeat(3, 1fr); /* 3 products per row on medium screens */
     }
@@ -83,15 +87,21 @@
         grid-template-columns: repeat(2, 1fr); /* 2 products per row on smaller screens */
     }
     .shop-section {
-        padding: 20px 50px;
+        padding: 20px 24px;
+    }
+    .breadcrumb {
+        float: none;
+        margin-left: 0;
+        text-align: left;
     }
 }
 
 @media (max-width: 480px) {
     .product-list {
         grid-template-columns: repeat(1, 1fr); /* 1 product per row on mobile */
+        padding: 12px 0;
     }
     .shop-section {
-        padding: 20px 20px;
+        padding: 20px 14px;
     }
 }

@@ -39,6 +39,8 @@ html {
     text-align: center;
     padding: 15px 20px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
     justify-content: space-around;
     align-items: center;
     font-size: 16px;
@@ -233,6 +235,43 @@ html {
       display: none;
     }
 
+    .top {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .top-contact {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .top {
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 10px 12px;
+    }
+
+    .container {
+        padding: 0 2px;
+    }
+
+    .logo-img {
+        width: 64px;
+    }
+
+    .menu-icon {
+        font-size: 30px;
+    }
+
+    .cart-icon {
+        font-size: 28px;
+    }
 }
 
 @media (min-width: 1024px) {

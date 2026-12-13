@@ -40,7 +40,7 @@
 }
 .footer-para {
   margin-top: 3em;
-  width: 500px;
+  width: min(500px, 100%);
 
 }
 /* Footer Links */
@@ -66,15 +66,35 @@
 }
 
 /* Responsive Design */
+@media (max-width: 1023px) {
+  .footer {
+    margin-right: 0;
+  }
+}
+
 @media (max-width: 786px) {
     .footer {
     margin-top: 2em;
+    padding: 28px 18px;
   }
 
   .footer-container {
-      display: flex;
+      display: block;
       flex-direction: column;
       text-align: left;
   }
 
+  .footer-content {
+      flex-direction: column;
+      gap: 1.5rem;
+  }
+
+  .footer-section {
+      min-width: 0;
+  }
+
+  .footer-para {
+      margin-top: 0.75rem;
+      width: auto;
+  }
 }
