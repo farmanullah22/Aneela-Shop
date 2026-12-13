@@ -1,9 +1,19 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import "./Myfooter.css"; // Ensure you use a separate CSS file for the footer
 
 const Myfooter = () => {
   const [showScroll, setShowScroll] = useState(false);
 
+  useEffect(() => {
+    const checkScroll = () => setShowScroll(window.scrollY > 300);
+    window.addEventListener('scroll', checkScroll);
+    return () => window.removeEventListener('scroll', checkScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <footer className="footer">
@@ -19,10 +29,10 @@ const Myfooter = () => {
         <div className="footer-section footer-content Menus">
           <ul>
           <h3 className="footerli">Menu</h3>
-            <li><a href="/">Home</a></li>
-            <li><a href="/">Shop</a></li>
-            <li><a href="/">About</a></li>
-            <li><a href="/">Contact</a></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/shop">Shop</Link></li>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         <div className="footer-Quick">
           <h3 className='footerli'>Quick Links</h3>

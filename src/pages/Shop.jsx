@@ -2,19 +2,20 @@
 import React, { useState, useEffect } from "react";
 import "./Shop.css";
 import Myfooter from "../components/Myfooter";
+import { asset } from "../utils/asset";
 
 const products = [
-    { id: 1, name: "Alo Paratha", price: 330, image: "/images/ItemImg/1.jpg" },
-    { id: 2, name: "Chicken Pops", price: 800, image: "/images/ItemImg/2.jpg" },
-    { id: 3, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 4, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/4.jpg" },
-    { id: 5, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 6, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 7, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 8, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 9, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 10, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
-    { id: 11, name: "Crispy Chicken Strips", price: 850, image: "/images/ItemImg/3.jpg" },
+    { id: 1, name: "Alo Paratha", price: 330, image: asset("/images/ItemImg/1.jpg") },
+    { id: 2, name: "Chicken Pops", price: 800, image: asset("/images/ItemImg/2.jpg") },
+    { id: 3, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 4, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/4.jpg") },
+    { id: 5, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 6, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 7, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 8, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 9, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 10, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
+    { id: 11, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
 ];
 
 const Shop = () => {

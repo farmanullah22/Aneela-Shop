@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './HomeHero.css';
+import { asset } from '../utils/asset';
 
 export default function CustomerReviews() {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export default function CustomerReviews() {
       <div className="reviews-container">
         {/* Left Side: Image */}
         <div className="review-image">
-          <img src="/images/ItemImg/5.jpg" alt="Customer Review" />
+          <img src={asset("/images/ItemImg/5.jpg")} alt="Customer Review" />
         </div>
 
         {/* Right Side: Review Details */}

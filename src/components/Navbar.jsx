@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { FaBars, FaTimes, FaShoppingCart } from "react-icons/fa";
 import "./Navbar.css";
+import { asset } from "../utils/asset";
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -26,24 +28,24 @@ const Navbar = () => {
           </div>
 
           {/* Logo */}
-          <a href="/" className="logo">
-            <img src="/public/images/Aneelas.png" alt="Logo" className="logo-img" />
-          </a>
+          <Link to="/" className="logo">
+            <img src={asset("/images/Aneelas.png")} alt="Logo" className="logo-img" />
+          </Link>
 
           {/* Navbar Links for Larger Screens */}
           <ul className="nav-links">
-            <li><a href="/">HOME</a></li>
-            <li><a href="/shop">SHOP</a></li>
-            <li><a href="/about">ABOUT US</a></li>
-            <li><a href="/contact">CONTACT US</a></li>
+            <li><Link to="/">HOME</Link></li>
+            <li><Link to="/shop">SHOP</Link></li>
+            <li><Link to="/about">ABOUT US</Link></li>
+            <li><Link to="/contact">CONTACT US</Link></li>
           </ul>
 
           {/* Cart Icon */}
           <div className="cart-icon">
-            <a href="/cart">
+            <Link to="/cart">
               <FaShoppingCart />
               <span className="cart-badge">0</span>
-            </a>
+            </Link>
           </div>
         </div>
       </nav>
@@ -54,10 +56,10 @@ const Navbar = () => {
           <FaTimes />
         </div>
         <ul className="sidebar-links">
-          <li><a href="/">HOME</a></li>
-          <li><a href="/shop">SHOP</a></li>
-          <li><a href="/about">ABOUT US</a></li>
-          <li><a href="/contact">CONTACT US</a></li>
+          <li><Link to="/" onClick={toggleSidebar}>HOME</Link></li>
+          <li><Link to="/shop" onClick={toggleSidebar}>SHOP</Link></li>
+          <li><Link to="/about" onClick={toggleSidebar}>ABOUT US</Link></li>
+          <li><Link to="/contact" onClick={toggleSidebar}>CONTACT US</Link></li>
         </ul>
       </div>
 
