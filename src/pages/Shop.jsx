@@ -1,85 +1,106 @@
-// Live Link: https://aneela-shop.netlify.app/shop
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Shop.css";
 import Myfooter from "../components/Myfooter";
-import { asset } from "../utils/asset";
-
-const products = [
-    { id: 1, name: "Alo Paratha", price: 330, image: asset("/images/ItemImg/1.jpg") },
-    { id: 2, name: "Chicken Pops", price: 800, image: asset("/images/ItemImg/2.jpg") },
-    { id: 3, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 4, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/4.jpg") },
-    { id: 5, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 6, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 7, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 8, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 9, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 10, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-    { id: 11, name: "Crispy Chicken Strips", price: 850, image: asset("/images/ItemImg/3.jpg") },
-];
+import { formatPrice, productImage, useStore } from "../store/StoreContext";
 
 const Shop = () => {
-    const [quantities, setQuantities] = useState(
-        products.reduce((acc, product) => {
-            acc[product.id] = 1;
-            return acc;
-        }, {})
-    );
+  const { activeProducts, addToCart } = useStore();
+  const [quantities, setQuantities] = useState({});
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
 
-    const [menuOpen, setMenuOpen] = useState(false);
-    const [showScroll, setShowScroll] = useState(false);
+  const categories = ["All", ...new Set(activeProducts.map((p) => p.category))];
+  const filtered = activeProducts.filter((product) => {
+    const matchesSearch = product.name.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = category === "All" || product.category === category;
+    return matchesSearch && matchesCategory;
+  });
 
-    useEffect(() => {
-        const checkScroll = () => {
-            setShowScroll(window.scrollY > 300);
-        };
-        window.addEventListener("scroll", checkScroll);
-        return () => window.removeEventListener("scroll", checkScroll);
-    }, []);
+  const qtyOf = (id) => quantities[id] || 1;
 
-    const increment = (id) => {
-        setQuantities((prev) => ({ ...prev, [id]: prev[id] + 1 }));
-    };
+  const increment = (product) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [product.id]: Math.min(qtyOf(product.id) + 1, Math.max(1, Number(product.stock) || 1)),
+    }));
+  };
 
-    const decrement = (id) => {
-        setQuantities((prev) => ({ ...prev, [id]: prev[id] > 1 ? prev[id] - 1 : 1 }));
-    };
+  const decrement = (id) => {
+    setQuantities((prev) => ({ ...prev, [id]: Math.max(1, qtyOf(id) - 1) }));
+  };
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+  const add = (product) => {
+    addToCart(product, qtyOf(product.id));
+    setQuantities((prev) => ({ ...prev, [product.id]: 1 }));
+  };
 
-    const navigateTo = (id) => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    };
+  return (
+    <div>
+      <section id="shop" className="shop-section">
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link to="/">Home</Link> / Shop
+        </nav>
+        <h2 className="shop-head-text">Showing all {filtered.length} results</h2>
 
-    return (
-        <div>
-            
-        
-            <section id="shop" className="shop-section">
-            <div className="breadcrumb">Home / Shop</div>
-            <h2 className="shop-head-text">Showing all {products.length} results</h2>
-                <div className="product-list">
-                    {products.map((product) => (
-                        <div className="product" key={product.id}>
-                            <img src={product.image} alt={product.name} />
-                            <h3>{product.name}</h3>
-                            <p>Rs {product.price}</p>
-                            <div className="quantity-control">
-                                <button onClick={() => decrement(product.id)}>-</button>
-                                <input type="text" className="input-text" value={quantities[product.id]} readOnly />
-                                <button onClick={() => increment(product.id)}>+</button>
-                            </div>
-                            <button className="add-to-cart">Add to cart</button>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <Myfooter />
+        <div className="shop-toolbar">
+          <input
+            className="shop-search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search products…"
+            aria-label="Search products"
+          />
+          <select
+            className="shop-select"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Filter by category"
+          >
+            {categories.map((option) => (
+              <option value={option} key={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
-    );
+
+        <div className="product-list">
+          {filtered.map((product) => (
+            <div className="product" key={product.id}>
+              <Link to={`/product/${product.id}`}>
+                <img src={productImage(product.image)} alt={product.name} />
+              </Link>
+              <h3>
+                <Link to={`/product/${product.id}`}>{product.name}</Link>
+              </h3>
+              <p>{formatPrice(product.price)}</p>
+              <div className="quantity-control">
+                <button onClick={() => decrement(product.id)} aria-label={`Decrease ${product.name} quantity`}>
+                  -
+                </button>
+                <input type="text" className="input-text" value={qtyOf(product.id)} readOnly />
+                <button onClick={() => increment(product)} aria-label={`Increase ${product.name} quantity`}>
+                  +
+                </button>
+              </div>
+              <button className="add-to-cart" onClick={() => add(product)}>
+                Add to cart
+              </button>
+            </div>
+          ))}
+          {!filtered.length && (
+            <p className="shop-no-results">
+              No products found. Try another search or category.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <Myfooter />
+    </div>
+  );
 };
 
 export default Shop;

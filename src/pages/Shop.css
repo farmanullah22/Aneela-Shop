@@ -71,6 +71,43 @@
     font-weight: bold;
 }
 
+.product h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.shop-toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin: 12px 0 18px;
+}
+
+.shop-search,
+.shop-select {
+    width: min(260px, 100%);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a1a1a;
+    background: #fff;
+    border: 1px solid #d8d2c9;
+    border-radius: 8px;
+    outline: none;
+}
+
+.shop-search:focus,
+.shop-select:focus {
+    border-color: #1a1a1a;
+}
+
+.shop-no-results {
+    grid-column: 1 / -1;
+    padding: 32px 10px;
+    color: #666;
+}
+
 /* Responsive Styles */
 @media (max-width: 1024px) {
     .shop-section {

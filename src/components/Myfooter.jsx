@@ -33,6 +33,7 @@ const Myfooter = () => {
             <li><Link to="/shop">Shop</Link></li>
             <li><Link to="/about">About</Link></li>
             <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/login">Login</Link></li>
           </ul>
         <div className="footer-Quick">
           <h3 className='footerli'>Quick Links</h3>

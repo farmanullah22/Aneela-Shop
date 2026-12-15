@@ -3,9 +3,12 @@ import { Link } from "react-router-dom";
 import { FaBars, FaTimes, FaShoppingCart } from "react-icons/fa";
 import "./Navbar.css";
 import { asset } from "../utils/asset";
+import { useStore } from "../store/StoreContext";
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { cartCount } = useStore();
+  const isAdmin = localStorage.getItem("aneela_admin") === "1";
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -38,13 +41,15 @@ const Navbar = () => {
             <li><Link to="/shop">SHOP</Link></li>
             <li><Link to="/about">ABOUT US</Link></li>
             <li><Link to="/contact">CONTACT US</Link></li>
+            {isAdmin && <li><Link to="/admin/products">PRODUCTS</Link></li>}
+            <li><Link to="/login">LOGIN</Link></li>
           </ul>
 
           {/* Cart Icon */}
           <div className="cart-icon">
             <Link to="/cart">
               <FaShoppingCart />
-              <span className="cart-badge">0</span>
+              <span className="cart-badge">{cartCount}</span>
             </Link>
           </div>
         </div>
@@ -60,6 +65,8 @@ const Navbar = () => {
           <li><Link to="/shop" onClick={toggleSidebar}>SHOP</Link></li>
           <li><Link to="/about" onClick={toggleSidebar}>ABOUT US</Link></li>
           <li><Link to="/contact" onClick={toggleSidebar}>CONTACT US</Link></li>
+          {isAdmin && <li><Link to="/admin/products" onClick={toggleSidebar}>PRODUCTS</Link></li>}
+          <li><Link to="/login" onClick={toggleSidebar}>LOGIN</Link></li>
         </ul>
       </div>
 

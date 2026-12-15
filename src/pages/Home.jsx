@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import HomeHero from "../components/HomeHero";
 import Product from "../components/Product";
 import CartSidebar from "../components/CookingWorkshop";
@@ -16,7 +17,7 @@ const Home = () => {
       <p className="Aneela-para">
       Aneela’s is Peshawar’s 🇵🇰 most trusted homemade frozen food brand, bringing you the perfect blend of taste, freshness, and quality. With 100,000+ satisfied customers, we ensure every bite is as delightful as homemade.
       </p>
-      <button className="Aneela-button">Shop Now !</button>
+      <Link to="/shop" className="Aneela-button">Shop Now !</Link>
      </div>
 
      <Product />

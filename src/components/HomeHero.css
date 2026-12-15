@@ -308,6 +308,24 @@
     }
   }
   
+.product-name a,
+.product h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-view-all {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.product-empty {
+    grid-column: 1 / -1;
+    padding: 30px 10px;
+    color: #666;
+}
+
 /* ======= Small screen fixes (phones) ======= */
 @media (max-width: 786px) {
     /* Hero: image on top, headline overlaid on it */
