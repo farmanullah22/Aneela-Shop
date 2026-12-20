@@ -135,10 +135,29 @@
 
 @media (max-width: 480px) {
     .product-list {
-        grid-template-columns: repeat(1, 1fr); /* 1 product per row on mobile */
-        padding: 12px 0;
+        grid-template-columns: repeat(2, 1fr); /* 2 products per row on small mobile */
+        gap: 10px;
+        padding: 10px 0;
     }
     .shop-section {
-        padding: 20px 14px;
+        padding: 20px 10px;
+    }
+    .product {
+        padding: 8px;
+    }
+    .add-to-cart {
+        padding: 8px 10px;
+        font-size: 12px;
+        width: 100%;
+    }
+    .quantity-control {
+        justify-content: flex-start;
+    }
+    .quantity-control button {
+        padding: 4px 8px;
+    }
+    .input-text {
+        width: 36px;
+        min-width: 0;
     }
 }

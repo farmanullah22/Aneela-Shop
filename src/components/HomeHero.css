@@ -414,3 +414,21 @@
         width: min(320px, 100%);
     }
 }
+
+@media (max-width: 480px) {
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    .product {
+        padding: 8px;
+    }
+
+    .add-to-cart {
+        padding: 8px 10px;
+        font-size: 12px;
+        width: 100%;
+    }
+}
