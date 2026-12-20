@@ -3,15 +3,17 @@ import { Link } from "react-router-dom";
 import "./HomeHero.css";
 import CustomerReviews from "./CustomerReviews";
 import { formatPrice, productImage, useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 
 const Product = () => {
   const { activeProducts, addToCart } = useStore();
+  const { content } = useSite();
   const featured = activeProducts.slice(0, 8);
 
   return (
     <div>
       <section id="shop" className="shop-section">
-        <h2 className="shop-head-text">Featured Products</h2>
+        <h2 className="shop-head-text">{content.featuredTitle}</h2>
         <div className="product-list">
           {featured.map((product) => (
             <div className="product" key={product.id}>
@@ -23,7 +25,7 @@ const Product = () => {
               </h3>
               <p className="product-price">{formatPrice(product.price)}</p>
               <button className="add-to-cart" onClick={() => addToCart(product, 1)}>
-                Add to cart
+                {content.addToCartButton}
               </button>
             </div>
           ))}
@@ -33,7 +35,7 @@ const Product = () => {
         </div>
         <div className="product-view-all">
           <Link to="/shop" className="store-btn store-btn-secondary">
-            View all products
+            {content.viewAllButton}
           </Link>
         </div>
       </section>

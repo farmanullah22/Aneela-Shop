@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Myfooter from "../components/Myfooter";
 import { formatPrice, productImage, useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 import "./Store.css";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { products, addToCart } = useStore();
+  const { content } = useSite();
   const [quantity, setQuantity] = useState(1);
 
   const product = products.find((p) => p.id === Number(id));
@@ -97,7 +99,7 @@ const ProductDetail = () => {
                   onClick={() => addToCart(product, quantity)}
                   disabled={stock <= 0}
                 >
-                  Add to cart
+                  {content.addToCartButton}
                 </button>
                 <button
                   type="button"
@@ -112,9 +114,7 @@ const ProductDetail = () => {
                 </button>
               </div>
 
-              <div className="store-note">
-                Home delivery available in Peshawar. Orders are prepared fresh after confirmation.
-              </div>
+              <div className="store-note">{content.productNote}</div>
             </div>
           </div>
 

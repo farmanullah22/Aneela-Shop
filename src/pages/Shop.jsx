@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import "./Shop.css";
 import Myfooter from "../components/Myfooter";
 import { formatPrice, productImage, useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 
 const Shop = () => {
   const { activeProducts, addToCart } = useStore();
+  const { content } = useSite();
   const [quantities, setQuantities] = useState({});
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -86,7 +88,7 @@ const Shop = () => {
                 </button>
               </div>
               <button className="add-to-cart" onClick={() => add(product)}>
-                Add to cart
+                {content.addToCartButton}
               </button>
             </div>
           ))}

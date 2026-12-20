@@ -4,11 +4,13 @@ import { FaBars, FaTimes, FaShoppingCart } from "react-icons/fa";
 import "./Navbar.css";
 import { asset } from "../utils/asset";
 import { useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { cartCount } = useStore();
-  const isAdmin = localStorage.getItem("aneela_admin") === "1";
+  const { content, isLoggedIn } = useSite();
+  const isAdmin = isLoggedIn();
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -18,8 +20,8 @@ const Navbar = () => {
     <>
       {/* Top Bar */}
       <div className="top">
-        <p className="top-text">Home Delivery Available in Peshawar</p>
-        <p className="top-contact">Call us: +92 317-1670742</p>
+        <p className="top-text">{content.topDelivery}</p>
+        <p className="top-contact">{content.topContact}</p>
       </div>
 
       {/* Navbar */}

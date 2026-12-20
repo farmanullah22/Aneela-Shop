@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Myfooter from "../components/Myfooter";
 import { formatPrice, productImage, useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 import "./Store.css";
 
 const initial = { name: "", phone: "", city: "Peshawar", address: "", notes: "" };
 
 const Checkout = () => {
   const { cartItems, subtotal, placeOrder } = useStore();
+  const { content } = useSite();
   const [form, setForm] = useState(initial);
   const [error, setError] = useState("");
   const [order, setOrder] = useState(null);
@@ -73,7 +75,7 @@ const Checkout = () => {
           <Link className="store-back" to="/cart">
             ← Back to cart
           </Link>
-          <h1 className="store-heading">Checkout</h1>
+          <h1 className="store-heading">{content.checkoutHeading}</h1>
           <p className="store-subheading">Enter your delivery details to place the order.</p>
 
           {!cartItems.length && (

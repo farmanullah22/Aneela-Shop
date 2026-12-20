@@ -2,12 +2,15 @@ import React from "react";
 import "./HomeHero.css";
 import Myfooter from "./Myfooter";
 import { asset } from "../utils/asset";
+import { useSite } from "../store/SiteContext";
 
 const ImageGrid = () => {
+  const { content } = useSite();
+
   return (
     <>
     <p className="cooking-head-text">
-    Cooking Workshop with International Clients
+      {content.workshopTitle}
     </p>
     <div className="image-grid">
       {/* First Row */}
@@ -24,7 +27,7 @@ const ImageGrid = () => {
         <img src={asset("/images/ItemImg/cook6.jpg")} alt="Third" className="image third" />
       </div>
     </div>
-    
+
     <Myfooter />
     </>
   );

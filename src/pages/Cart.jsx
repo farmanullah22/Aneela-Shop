@@ -2,10 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Myfooter from "../components/Myfooter";
 import { formatPrice, productImage, useStore } from "../store/StoreContext";
+import { useSite } from "../store/SiteContext";
 import "./Store.css";
 
 const Cart = () => {
   const { cartItems, cartCount, subtotal, updateCartQty, removeFromCart } = useStore();
+  const { content } = useSite();
 
   if (!cartItems.length) {
     return (
@@ -33,7 +35,7 @@ const Cart = () => {
           <Link className="store-back" to="/shop">
             ← Continue shopping
           </Link>
-          <h1 className="store-heading">Your cart</h1>
+          <h1 className="store-heading">{content.cartHeading}</h1>
           <p className="store-subheading">{cartCount} item{cartCount === 1 ? "" : "s"} in your cart</p>
 
           <div className="store-cart-layout">

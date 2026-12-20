@@ -1,25 +1,25 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Myfooter from "../components/Myfooter";
+import { useSite } from "../store/SiteContext";
 import "./Login.css";
 
-const DEMO_USER = "admin";
-const DEMO_PASS = "aneela123";
-
 const Login = () => {
+  const { credentials, isLoggedIn, login, logout, content } = useSite();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loggedIn, setLoggedIn] = useState(
-    () => localStorage.getItem("aneela_admin") === "1"
-  );
+  const [loggedIn, setLoggedIn] = useState(() => isLoggedIn());
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
 
-    if (username.trim() === DEMO_USER && password === DEMO_PASS) {
-      localStorage.setItem("aneela_admin", "1");
+    if (
+      username.trim() === credentials.username.trim() &&
+      password === credentials.password
+    ) {
+      login();
       setLoggedIn(true);
     } else {
       setError("Incorrect username or password.");
@@ -27,7 +27,7 @@ const Login = () => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("aneela_admin");
+    logout();
     setLoggedIn(false);
     setUsername("");
     setPassword("");
@@ -39,7 +39,7 @@ const Login = () => {
       <div className="login-page">
         <div className="login-card">
           <p className="login-eyebrow">Aneela&apos;s</p>
-          <h1 className="login-title">{loggedIn ? "Welcome, Admin" : "Admin Login"}</h1>
+          <h1 className="login-title">{loggedIn ? "Welcome, Admin" : content.loginTitle}</h1>
           <p className="login-subtitle">
             {loggedIn
               ? "You are signed in to the Aneela's admin area."
@@ -100,9 +100,7 @@ const Login = () => {
                 Sign in
               </button>
 
-              <p className="login-hint">
-                Store administrator access only.
-              </p>
+              <p className="login-hint">{content.loginHint}</p>
             </form>
           )}
         </div>

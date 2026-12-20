@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import "./Myfooter.css"; // Ensure you use a separate CSS file for the footer
+import { useSite } from "../store/SiteContext";
 
 const Myfooter = () => {
+  const { content } = useSite();
   const [showScroll, setShowScroll] = useState(false);
 
   useEffect(() => {
@@ -20,10 +22,7 @@ const Myfooter = () => {
       <div className="footer-container footer-content">
         <div className=" footer-about">
           <h3 className='footerabout'>About Us</h3>
-          <p className='footer-para'>
-            Aneela Khan, founder of Aneela’s, turned her passion for cooking into a thriving business
-            offering fresh homemade desi and frozen food across Peshawar.
-          </p>
+          <p className='footer-para'>{content.footerAbout}</p>
         </div>
         
         <div className="footer-section footer-content Menus">

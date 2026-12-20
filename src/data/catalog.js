@@ -5,7 +5,8 @@ export const PRODUCT_IMAGES = [
   { value: "/images/ItemImg/2.jpg", label: "Product photo 2" },
   { value: "/images/ItemImg/3.jpg", label: "Product photo 3" },
   { value: "/images/ItemImg/4.jpg", label: "Product photo 4" },
-  { value: "/images/ItemImg/6.jpg", label: "Product photo 5" },
+  { value: "/images/ItemImg/5.jpg", label: "Product photo 5" },
+  { value: "/images/ItemImg/6.jpg", label: "Product photo 6" },
 ];
 
 export const seedProducts = [

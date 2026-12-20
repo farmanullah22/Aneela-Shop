@@ -1,0 +1,56 @@
+// Editable storefront copy. Values saved from the dashboard override these defaults.
+export const DEFAULT_CONTENT = {
+  topDelivery: "Home Delivery Available in Peshawar",
+  topContact: "Call us: +92 317-1670742",
+  heroTitle: "Aneela's in Peshawar!",
+  heroSubtitle: "Homemade Frozen Food.",
+  trustBold: "Aneelas",
+  trustTitle: "most TRUSTABLE Homemade Frozen Food.",
+  trustText:
+    "Aneela's is Peshawar's most trusted homemade frozen food brand, bringing you the perfect blend of taste, freshness, and quality. With 100,000+ satisfied customers, we ensure every bite is as delightful as homemade.",
+  featuredTitle: "Featured Products",
+  workshopTitle: "Cooking Workshop with International Clients",
+  reviewsTitle: "Our Customer Reviews",
+  reviewsRating: "4.9/5",
+  reviewsText:
+    "We have ALHAMDULILLAH almost a lot of happy customer stories with us and we want you to add on our services and product in your experience.",
+  aboutTitle: "From Passion to Entrepreneurship",
+  aboutText:
+    "Aneela Khan, founder of Aneela's, turned her passion for cooking into a thriving business offering fresh homemade desi and frozen food across Peshawar. With a postgraduate degree in Social Work, she transitioned from NGO work to entrepreneurship. Aneela's Kitchen also hosts cooking workshops for foreigners, promoting cultural exchange.",
+  footerAbout:
+    "Aneela Khan, founder of Aneela's, turned her passion for cooking into a thriving business offering fresh homemade desi and frozen food across Peshawar.",
+  productNote: "Home delivery available in Peshawar. Orders are prepared fresh after confirmation.",
+  shopButton: "Shop Now",
+  addToCartButton: "Add to cart",
+  viewAllButton: "View all products",
+  cartHeading: "Your cart",
+  checkoutHeading: "Checkout",
+  loginTitle: "Admin Login",
+  loginHint: "Store administrator access only.",
+};
+
+export const CONTENT_FIELDS = [
+  { key: "topDelivery", label: "Top bar – delivery text" },
+  { key: "topContact", label: "Top bar – contact text" },
+  { key: "heroTitle", label: "Home hero – title" },
+  { key: "heroSubtitle", label: "Home hero – subtitle" },
+  { key: "trustBold", label: "Home trust – brand name" },
+  { key: "trustTitle", label: "Home trust – heading" },
+  { key: "trustText", label: "Home trust – paragraph", multiline: true },
+  { key: "featuredTitle", label: "Featured products heading" },
+  { key: "workshopTitle", label: "Cooking workshop heading" },
+  { key: "reviewsTitle", label: "Reviews heading" },
+  { key: "reviewsRating", label: "Reviews rating" },
+  { key: "reviewsText", label: "Reviews paragraph", multiline: true },
+  { key: "aboutTitle", label: "About page heading" },
+  { key: "aboutText", label: "About page paragraph", multiline: true },
+  { key: "footerAbout", label: "Footer about text", multiline: true },
+  { key: "productNote", label: "Product page delivery note" },
+  { key: "shopButton", label: "Shop Now button" },
+  { key: "addToCartButton", label: "Add to cart button" },
+  { key: "viewAllButton", label: "View all products button" },
+  { key: "cartHeading", label: "Cart page heading" },
+  { key: "checkoutHeading", label: "Checkout page heading" },
+  { key: "loginTitle", label: "Login page title" },
+  { key: "loginHint", label: "Login page hint" },
+];

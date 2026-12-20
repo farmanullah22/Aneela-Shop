@@ -13,26 +13,29 @@ import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
 import { StoreProvider } from "./store/StoreContext.jsx";
+import { SiteProvider } from "./store/SiteContext.jsx";
 
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <StoreProvider>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="*" element={<Shop />} />
-        </Routes>
-      </StoreProvider>
+      <SiteProvider>
+        <StoreProvider>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="*" element={<Shop />} />
+          </Routes>
+        </StoreProvider>
+      </SiteProvider>
     </BrowserRouter>
   );
 }
